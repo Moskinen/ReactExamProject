@@ -1,13 +1,18 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Button, StyleSheet, Text, View } from 'react-native';
 import MapView from 'react-native-maps';
 
-export default function App() {
+export default function MapViewing({ onBack }) {
   return (
-    <View >
+    <View style={styles.container}>
       <MapView
-      style={styles.map}>
-        
+        style={styles.map}>
+
+        <View>
+          <Button
+            title='Start'
+            onPress={onBack} />
+        </View>
+
       </MapView>
     </View>
   );
@@ -19,4 +24,4 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%'
   },
-});
+})

@@ -1,14 +1,19 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Button, StyleSheet, Text, View } from 'react-native';
 
 
-export default function Landing() {
+export default function Landing({ onStart }) {
+
   return (
     <View style={styles.container}>
       <Text>Trippy</Text>
-      <StatusBar style="auto" />
+      <Button
+      title='Start'
+      color='red'
+       onPress={onStart}/>
+      
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -17,5 +22,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFA213',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-});
+  }
+})
