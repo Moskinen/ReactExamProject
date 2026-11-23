@@ -7,8 +7,8 @@ import MapViewing from './pages/mapViewPage';
 export default function App() {
 
 
-/*
-  const [isStarted, setIsStarted] = useState(true)
+  const [isStarted, setIsStarted] = useState(false)
+
 
   return (<View style={{ flex: 1 }}>
     {isStarted ? (
@@ -17,12 +17,12 @@ export default function App() {
 
     ) : (
 
-      <Landing onStart={() => setIsStarted(true)} />
+      <Landing  onStart={() => setIsStarted(true)} />
       
     )}
 
   </View>
   )
-  */
+  
 
 }
