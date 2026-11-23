@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react'
+import { Button, StyleSheet, Text, View } from 'react-native'
 
 
 export default function Landing({ onStart }) {
+
 
   return (
     <View style={styles.container}>
       <Text>Trippy</Text>
       <Button
-      title='Start'
-      color='red'
-       onPress={onStart}/>
+      title='Start' 
+      onPress={onStart} />
       
     </View>
   )
