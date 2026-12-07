@@ -1,19 +1,42 @@
-import { Button, StyleSheet, Text, View } from 'react-native'
-import { useState } from 'react'
+import { Alert, Button, StyleSheet, Text, View } from 'react-native'
+import { useRef, useState } from 'react'
 import MapView, {Marker} from 'react-native-maps'
 import longPress from '../components/waypoint'
 import SearchBar from '../components/search'
+import { geocodeAddress } from '../services/geocoding'
+
+
 
 export default function MapViewing({ onBack }) {
-  const [markers, setMarkers] = useState([]);
+  const mapRef = useRef(null)
+  const [markers, setMarkers] = useState([])
+
+  const handleSearch = async (query) => {
+    try {
+      const coordinate = await geocodeAddress(query)
+      if(!coordinate) {
+        Alert.alert('Not found', 'No location matched that address.')
+        return
+      }
+      setMarkers((previous) => [...previous, coordinate])
+      mapRef.current?.animateToRegion(
+        {...coordinate, latitudeDelta: 0.01, longitudeDelta: 0.01},
+        500
+      )
+    } catch (e) {
+       console.log('Search error:', e.message)
+       Alert.alert('Error',  e.message)
+    }
+  }
 
   return (
     <View style={styles.container}>
       <View>
-        <SearchBar/>
+        <SearchBar onSearch={handleSearch}/>
       </View>
 
       <MapView
+        ref={mapRef}
         style={styles.map}
         onLongPress={(e) => longPress(e, setMarkers)}
       >
@@ -40,7 +63,7 @@ const styles = StyleSheet.create({
   },
   backButton: {
     position: 'absolute',
-    top: 80,
+    top: 90,
     left: 20,
   },
 })

@@ -2,7 +2,7 @@ import { useState } from "react"
 import { TextInput, View, StyleSheet } from "react-native"
 
 
-export default function SearchBar() {
+export default function SearchBar({ onSearch }) {
 
     const [search, setSearch] = useState('')
 
@@ -12,7 +12,9 @@ export default function SearchBar() {
                 style={styles.searchBar}
                 placeholder="Search here..."
                 value={search}
-            // onChangeText={handleSearch}
+                onChangeText={setSearch}
+                onSubmitEditing={() => onSearch(search)}
+                returnKeyType="search"
             />
 
         </View>
@@ -21,8 +23,11 @@ export default function SearchBar() {
 
 const styles = StyleSheet.create({
     searchWrapper: {
+        position: 'absolute',
+        top: 0,
+        width: '100%',
         alignItems: 'center',
-        backgroundColor: 'transparent',
+        zIndex: 1,
     },
     searchBar: {
         height: 40,
