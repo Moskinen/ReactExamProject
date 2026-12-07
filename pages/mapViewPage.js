@@ -1,16 +1,27 @@
 import { Button, StyleSheet, Text, View } from 'react-native'
-import MapView from 'react-native-maps'
+import { useState } from 'react'
+import MapView, {Marker} from 'react-native-maps'
+import longPress from '../components/waypoint'
 
 export default function MapViewing({ onBack }) {
+  const [markers, setMarkers] = useState([]);
+
   return (
     <View style={styles.container}>
-      <MapView style={styles.map} />
-
-        <View style={styles.backButton}>
-          <Button
-            title='Back'
-            onPress={onBack} />
-        </View>
+      <MapView
+        style={styles.map}
+        onLongPress={(e) => longPress(e, setMarkers)}
+      >
+        {markers.map((marker, index) => (
+          <Marker key={index} coordinate={marker} />
+        ))}
+      </MapView>
+        
+          <View style={styles.backButton}>
+            <Button
+              title='Back'
+              onPress={onBack} />
+          </View>
 
     </View>
   );
