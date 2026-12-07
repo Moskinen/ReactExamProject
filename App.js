@@ -3,26 +3,16 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import Landing from './pages/landingpage'
 import MapViewing from './pages/mapViewPage';
+import DestinationPage from './pages/destinationsPage'
 
 export default function App() {
+  const [screen, setScreen] = useState('landing');
 
-
-  const [isStarted, setIsStarted] = useState(false)
-
-
-  return (<View style={{ flex: 1 }}>
-    {isStarted ? (
-
-      <MapViewing onBack={() => setIsStarted(false)} />
-
-    ) : (
-
-      <Landing  onStart={() => setIsStarted(true)} />
-      
-    )}
-
-  </View>
-  )
-  
-
+  return (
+    <View style={{ flex: 1 }}>
+      {screen === 'landing' && <Landing onStart={() => setScreen('map')} />}
+      {screen === 'map' && <MapViewing onBack={() => setScreen('landing')} onShowDestinations={() => setScreen('destinations')} />}
+      {screen === 'destinations' && <DestinationPage onBack={() => setScreen('map')} />}
+    </View>
+  );
 }

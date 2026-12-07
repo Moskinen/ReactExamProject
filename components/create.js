@@ -7,10 +7,10 @@ export async function createInstance(latitude, longitude){
             latitude,
             longitude
         })
-        console.log("Waypoint er gemt med ID: ", docRef.id)
+        console.log("Waypoint is saved with ID: ", docRef.id)
         return docRef.id
     } catch (error) {
-        console.error("Fejl med at gemme waypoint: ", error)
+        console.error("Error saving waypoint: ", error)
         throw error
     } 
 }
