@@ -8,10 +8,9 @@ import { geocodeAddress } from '../services/geocoding'
 
 
 export default function MapViewing({ onBack, onShowDestinations }) {
-  const [markers, setMarkers] = useState([]);
-export default function MapViewing({ onBack }) {
   const mapRef = useRef(null)
-  const [markers, setMarkers] = useState([])
+  const [markers, setMarkers] = useState([]);
+
 
   const handleSearch = async (query) => {
     try {
