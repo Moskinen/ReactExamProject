@@ -7,6 +7,8 @@ import { geocodeAddress } from '../services/geocoding'
 
 
 
+export default function MapViewing({ onBack, onShowDestinations }) {
+  const [markers, setMarkers] = useState([]);
 export default function MapViewing({ onBack }) {
   const mapRef = useRef(null)
   const [markers, setMarkers] = useState([])
@@ -45,11 +47,13 @@ export default function MapViewing({ onBack }) {
         ))}
       </MapView>
         
-        <View style={styles.backButton}>
-          <Button
-            title='Back'
-            onPress={onBack} />
-        </View>
+      <View style={styles.backButton}>
+        <Button title='Back' onPress={onBack} />
+      </View>
+
+      <View style={styles.destinationsButton}>
+        <Button title='Destinations' onPress={onShowDestinations} />
+      </View>
 
     </View>
   )
@@ -60,6 +64,11 @@ const styles = StyleSheet.create({
   map: {
     width: '100%',
     height: '100%'
+  },
+  destinationsButton: {
+  position: 'absolute',
+  top: 80,
+  right: 20,
   },
   backButton: {
     position: 'absolute',
