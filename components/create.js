@@ -1,16 +1,11 @@
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { database } from "../firebase";
 
-export async function createInstance(latitude, longitude){
-    try {
-        const docRef = await addDoc(collection(database, "Locations"), {
-            latitude,
-            longitude
-        })
-        console.log("Waypoint is saved with ID: ", docRef.id)
-        return docRef.id
-    } catch (error) {
-        console.error("Error saving waypoint: ", error)
-        throw error
-    } 
+export async function saveRoute(waypoints){
+    const docRef = await addDoc(collection(database, "Routes"), {
+        name: new Date().toLocaleString(),
+        createdAt: serverTimestamp(),
+        waypoints,
+    });
+    return docRef.id;
 }

@@ -1,11 +1,10 @@
-import { Alert, Button, StyleSheet, Text, View } from 'react-native'
+import { Alert, Button, StyleSheet, View } from 'react-native'
 import { useRef, useState } from 'react'
 import MapView, {Marker} from 'react-native-maps'
 import longPress from '../components/waypoint'
 import SearchBar from '../components/search'
 import { geocodeAddress } from '../services/geocoding'
-
-
+import { saveRoute } from '../components/create'
 
 export default function MapViewing({ onBack, onShowDestinations }) {
   const mapRef = useRef(null)
@@ -27,6 +26,20 @@ export default function MapViewing({ onBack, onShowDestinations }) {
     } catch (e) {
        console.log('Search error:', e.message)
        Alert.alert('Error',  e.message)
+    }
+  }
+
+  const handleSave = async () => {
+    if (markers.length === 0) {
+      Alert.alert('Nothing to save', 'Add at least one waypoint first.')
+      return
+    }
+    try {
+      await saveRoute(markers)
+      setMarkers([])
+      Alert.alert('Saved')
+    } catch (e) {
+      Alert.alert('Error', 'Could not save the route.')
     }
   }
 
@@ -54,6 +67,9 @@ export default function MapViewing({ onBack, onShowDestinations }) {
         <Button title='Destinations' onPress={onShowDestinations} />
       </View>
 
+      <View style={styles.saveButton}>
+        <Button title='Save route' onPress={handleSave} />
+      </View>
     </View>
   )
 }
@@ -73,5 +89,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 90,
     left: 20,
+  },
+  saveButton: {
+    position: 'absolute',
+    bottom: 50,
+    right: 20,
   },
 })

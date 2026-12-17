@@ -24,8 +24,9 @@ export default function DestinationPage({ onBack }) {
           </View>
         )}
       />
-
-      <Button title='Return to map' onPress={onBack} />
+      <View style={styles.returnButton}>
+        <Button title='Return to map' onPress={onBack} />
+      </View>
     </View>
   );
 }
@@ -45,4 +46,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#ddd',
   },
+  returnButton: {
+    position: 'absolute',
+    bottom: 50,
+    left: 20,
+  }
 });
