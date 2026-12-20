@@ -4,9 +4,15 @@ import { collection } from 'firebase/firestore';
 import { database } from '../firebase';
 
 export default function DestinationPage({ onBack }) {
-  const [snapshot, loading, error] = useCollection(collection(database, 'Locations'));
+  const [snapshot, loading, error] = useCollection(collection(database, 'Routes'));
 
   const destinations = snapshot?.docs.map(doc => ({ id: doc.id, ...doc.data() })) ?? [];
+
+  const formatDate = (value) => {
+    if (!value) return '';
+    if (typeof value.toDate === 'function') return value.toDate().toLocaleString();
+    return new Date(value).toLocaleString();
+  };
 
   return (
     <View style={styles.container}>
@@ -20,7 +26,8 @@ export default function DestinationPage({ onBack }) {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={styles.item}>
-            <Text>{item.address ?? `${item.latitude}, ${item.longitude}`}</Text>
+            <Text style={styles.name}>{item.name}</Text>
+            <Text>{formatDate(item.createdAt)}</Text>
           </View>
         )}
       />

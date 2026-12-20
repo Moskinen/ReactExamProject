@@ -1,9 +1,9 @@
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { database } from "../firebase";
 
-export async function saveRoute(waypoints){
+export async function saveRoute(waypoints, name){
     const docRef = await addDoc(collection(database, "Routes"), {
-        name: new Date().toLocaleString(),
+        name: name?.trim() || new Date().toLocaleString(),
         createdAt: serverTimestamp(),
         waypoints,
     });
