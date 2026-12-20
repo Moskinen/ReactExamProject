@@ -1,4 +1,4 @@
-import { Alert, Button, StyleSheet, View } from 'react-native'
+import { Alert, Button, Modal, StyleSheet, TextInput, View } from 'react-native'
 import { useRef, useState } from 'react'
 import MapView, {Marker} from 'react-native-maps'
 import longPress from '../components/waypoint'
@@ -9,6 +9,8 @@ import { saveRoute } from '../components/create'
 export default function MapViewing({ onBack, onShowDestinations }) {
   const mapRef = useRef(null)
   const [markers, setMarkers] = useState([]);
+  const [routeName, setRouteName] = useState('')
+  const [askName, setAskName] = useState(false)
 
 
   const handleSearch = async (query) => {
@@ -29,15 +31,20 @@ export default function MapViewing({ onBack, onShowDestinations }) {
     }
   }
 
-  const handleSave = async () => {
+  const handleSavePress = () => {
     if (markers.length === 0) {
       Alert.alert('Nothing to save', 'Add at least one waypoint first.')
       return
     }
+    setAskName(true)
+  }
+
+  const handleConfirmSave = async () => {
     try {
-      await saveRoute(markers)
+      await saveRoute(markers, routeName)
       setMarkers([])
-      Alert.alert('Saved')
+      setRouteName('')
+      setAskName(false)
     } catch (e) {
       Alert.alert('Error', 'Could not save the route.')
     }
@@ -68,8 +75,14 @@ export default function MapViewing({ onBack, onShowDestinations }) {
       </View>
 
       <View style={styles.saveButton}>
-        <Button title='Save route' onPress={handleSave} />
+        <Button title='Save route' onPress={handleSavePress} />
       </View>
+    
+      <Modal visible={askName}>
+        <TextInput placeholder='Route name' value={routeName} onChangeText={setRouteName} />
+        <Button title='Save' onPress={handleConfirmSave} />
+        <Button title='Cancel' onPress={() => setAskName(false)} />
+      </Modal>
     </View>
   )
 }
